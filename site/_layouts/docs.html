@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<div class="docs">
+<details class="docs-menu" open>
+<summary>Docs menu</summary>
+<nav aria-label="Docs">
+{%- for section in data.navigation %}
+<p>{{ section.title }}</p>
+<ul>
+{%- for item in section.pages %}
+<li><a href="{{ item.uri | relative_url }}"{% if item.uri == page.uri %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+</nav>
+</details>
+<script>
+  // On a narrow screen the menu starts closed, so the page comes first.
+  if (matchMedia("(max-width: 52rem)").matches) document.querySelector(".docs-menu").open = false;
+</script>
+<article>
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+<p class="edit"><a href="https://github.com/lanyonssg/website/edit/main/site/{{ page.path }}">Edit this page</a></p>
+</article>
+</div>

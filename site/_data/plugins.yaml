@@ -1,0 +1,14 @@
+- name: markdown-mistune
+  text: Converts Markdown files to HTML.
+- name: wikilinks
+  text: Turns <code>[[Page title]]</code> into a link to that page.
+- name: wiki
+  text: Markdown and wikilinks together, in one line of config.
+- name: code-highlighter
+  text: Colours code blocks at build time, with no JavaScript.
+- name: table-of-contents
+  text: Lists a page's headings wherever you put it. Doesn't load in the 0.0.3 binary or Docker image yet.
+- name: heading-ids
+  text: Gives every heading an id, so you can link to it. Doesn't load in the 0.0.3 binary or Docker image yet.
+- name: cheekylinks
+  text: Opens links to other sites in a new tab.
