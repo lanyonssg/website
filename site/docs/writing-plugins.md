@@ -81,7 +81,7 @@ If a plugin raises an error, Lanyon prints a warning and carries on without it.
 
 ## Use other libraries
 
-A plugin can import `python-liquid`, `PyYAML` and much of Python's standard library. The binary and the Docker image leave out some standard modules that Lanyon doesn't use itself, such as `html.parser`, so test your plugin with the one you build with.
+A plugin can import `python-liquid`, `PyYAML` and much of Python's standard library. The binary and the Docker image leave out some standard modules that Lanyon doesn't use itself, such as `sqlite3`, and the two don't leave out exactly the same ones. So test your plugin with the one you build with.
 
 For any other library, put a copy of the library in a subfolder and import it relatively, as in `from .vendor import engine`. This works for pure Python libraries that use relative imports themselves.
 
