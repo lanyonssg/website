@@ -1,0 +1,9 @@
+# `docker compose up`, then open http://localhost:8000/website/
+services:
+  website:
+    image: ghcr.io/lanyonssg/lanyon:0.0.3
+    command: -w -s
+    ports:
+      - 8000:8000
+    volumes:
+      - ./site:/site/src:ro

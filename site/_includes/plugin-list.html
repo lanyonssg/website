@@ -1,0 +1,5 @@
+<dl class="plugins">
+{%- for plugin in data.plugins %}
+<div><dt><a href="https://github.com/lanyonssg/{{ plugin.name }}">{{ plugin.name }}</a></dt><dd>{{ plugin.text }}</dd></div>
+{%- endfor %}
+</dl>

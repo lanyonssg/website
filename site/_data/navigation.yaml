@@ -1,0 +1,19 @@
+- title: Start here
+  pages:
+    - { title: Getting started, uri: /docs/ }
+    - { title: Publish to GitHub Pages, uri: /docs/github-pages/ }
+- title: Build a site
+  pages:
+    - { title: Pages and layouts, uri: /docs/pages/ }
+    - { title: Posts and collections, uri: /docs/collections/ }
+    - { title: Data files, uri: /docs/data/ }
+    - { title: Themes, uri: /docs/themes/ }
+- title: Plugins
+  pages:
+    - { title: Using plugins, uri: /docs/plugins/ }
+    - { title: Writing a plugin, uri: /docs/writing-plugins/ }
+- title: Reference
+  pages:
+    - { title: Functions, uri: /docs/functions/ }
+    - { title: Configuration, uri: /docs/configuration/ }
+    - { title: Command line, uri: /docs/command-line/ }

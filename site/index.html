@@ -1,0 +1,57 @@
+---
+title: Lanyon
+layout: default
+---
+<section class="hero">
+<h1>A static site generator you extend in Python</h1>
+<p class="lead">Lanyon turns a folder of Markdown and Liquid templates into a website. If you know Jekyll, you already know most of it. Plugins are plain Python files.</p>
+<p class="actions"><a class="button" href="{{ '/docs/' | relative_url }}">Get started</a> <a href="https://github.com/lanyonssg/lanyon">View on GitHub</a></p>
+</section>
+
+<section>
+<h2>A whole site in two files</h2>
+<p>Name a theme and a Markdown plugin, then write.</p>
+<div class="files">
+<figure><figcaption>site/_config.yml</figcaption>
+<pre><code class="language-yaml">theme: https://github.com/lanyonssg/bland-theme.git
+plugins:
+  - https://github.com/lanyonssg/markdown-mistune.git</code></pre></figure>
+<figure><figcaption>site/index.md</figcaption>
+<pre><code class="language-markdown">Hello from **Lanyon**.</code></pre></figure>
+</div>
+<p>Build it into <code>build/</code> with Docker, with nothing else to install:</p>
+<pre><code class="language-bash">docker run --rm -v "$PWD/site:/site/src:ro" -v "$PWD/build:/site/build" ghcr.io/lanyonssg/lanyon</code></pre>
+</section>
+
+<section class="split">
+<div>
+<h2>Plugins you can read in one sitting</h2>
+<p>Put a <code>.py</code> file in <code>_plugins/</code> and Lanyon runs it. A function can handle a file type or a front matter key, add a template filter, or change the finished page.</p>
+<p><a href="{{ '/docs/writing-plugins/' | relative_url }}">Write a plugin</a></p>
+</div>
+<pre><code class="language-python"># _plugins/shout.py
+def register_filters(env):
+    env.filters["shout"] = shout
+
+def shout(text):
+    return str(text).upper() + "!"</code></pre>
+</section>
+
+<section class="split">
+<div>
+<h2>Everything is a page</h2>
+<p>Loop over pages, posts or a collection of your own in any template. Front matter is available as data, and you choose the pattern for each collection's URLs.</p>
+<p><a href="{{ '/docs/collections/' | relative_url }}">Set up posts and collections</a></p>
+</div>
+<pre><code class="language-liquid">{% raw %}{% for post in site.posts %}
+  &lt;a href="{{ post.uri }}"&gt;
+    {{ post.title }}
+  &lt;/a&gt;
+{% endfor %}{% endraw %}</code></pre>
+</section>
+
+<section>
+<h2>Share plugins and themes by URL</h2>
+<p>There is no package registry. A plugin or theme is a git repository on any host, and you add it by its URL. These are the ones we make:</p>
+{% include "plugin-list.html" %}
+</section>

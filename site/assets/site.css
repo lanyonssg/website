@@ -1,0 +1,141 @@
+/* Loads after bland-theme's style.css, and changes it for this site. */
+:root {
+  color-scheme: light dark;
+  --text: #14241e;
+  --background: #fff;
+  --muted: #55655e;
+  --line: #d5dfda;
+  --link: #0d5a45;
+  --button-text: #fff;
+  --code-background: #eff4f1;
+  --width: 68rem;
+
+  --code-comment: #586860;
+  --code-keyword: #97216f;
+  --code-string: #1a662f;
+  --code-number: #8f4300;
+  --code-name: #0b559f;
+  --code-builtin: #663ab0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e2ebe6;
+    --background: #0f1815;
+    --muted: #9db0a7;
+    --line: #2a3a33;
+    --link: #74d3b1;
+    --button-text: #0f1815;
+    --code-background: #18251f;
+
+    --code-comment: #93a69d;
+    --code-keyword: #f09ad0;
+    --code-string: #95d8a2;
+    --code-number: #f0b27a;
+    --code-name: #8fc4f7;
+    --code-builtin: #c5a9f7;
+  }
+}
+
+body { padding: 0 1.25rem; }
+a { text-underline-offset: 0.15em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+#content:focus { outline: none; }
+h1, h2, h3 { text-wrap: balance; }
+h2 { margin-top: 2.5rem; }
+pre { border-radius: 6px; line-height: 1.5; }
+code { border-radius: 3px; }
+.site-name { font-size: 1.25rem; }
+header { padding: 1.25rem 0; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 0.5rem; padding: 0.5rem; background: var(--background); }
+
+/* Home page */
+
+.hero { padding: 3.5rem 0 1rem; }
+.hero h1 {
+  max-width: 17ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.lead { max-width: 36rem; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  color: var(--button-text);
+  background: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+section > p { max-width: 42rem; }
+.files, .split { display: grid; gap: 1rem 2.5rem; }
+.files > *, .split > * { min-width: 0; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: 0.875rem; }
+figure pre { margin-top: 0.35rem; }
+.split { align-items: center; margin-top: 2.5rem; }
+.split h2 { margin-top: 0; }
+.plugins { display: grid; gap: 0 2.5rem; margin: 1rem 0; }
+.plugins div { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.plugins dt { font-weight: 600; }
+.plugins dd { margin: 0; }
+
+@media (min-width: 52rem) {
+  .files { grid-template-columns: 3fr 2fr; }
+  .split, .plugins { grid-template-columns: 1fr 1fr; }
+}
+
+/* Docs */
+
+.docs article { min-width: 0; max-width: 46rem; }
+.docs h1 { margin-top: 0.5rem; font-size: 2.25rem; letter-spacing: -0.02em; }
+.docs table { display: block; overflow-x: auto; }
+.docs ul ul { margin: 0; }
+.docs-menu nav { display: block; }
+.docs-menu summary { padding: 0.5rem 0; font-weight: 600; cursor: pointer; }
+.docs-menu p { margin: 1rem 0 0.25rem; color: var(--muted); font-size: 0.875rem; }
+.docs-menu ul { margin: 0; padding: 0; list-style: none; }
+.docs-menu li a { display: block; padding: 0.25rem 0; text-decoration: none; }
+.docs-menu [aria-current] { color: var(--text); font-weight: 600; }
+.edit { margin-top: 3rem; font-size: 0.875rem; }
+
+@media (min-width: 52.01rem) {
+  .docs { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 3rem; }
+  .docs-menu summary { display: none; }
+  .docs-menu nav { position: sticky; top: 1rem; }
+}
+
+/* Highlighted code, from code-highlighter's highlight.css */
+
+/* Comments */
+.highlight :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs) { color: var(--code-comment); font-style: italic; }
+
+/* Keywords, and operators that are words, such as "and" */
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: var(--code-keyword); }
+
+/* Strings */
+.highlight :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .ld) { color: var(--code-string); }
+
+/* Numbers */
+.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) { color: var(--code-number); }
+
+/* Functions, classes, HTML tags, YAML and JSON keys */
+.highlight :is(.nf, .fm, .nc, .nn, .nt, .nd, .ne) { color: var(--code-name); }
+
+/* Built-in names, variables and attributes */
+.highlight :is(.nb, .bp, .na, .no, .nv, .vc, .vg, .vi, .vm) { color: var(--code-builtin); }
+
+/* Shell prompts and output */
+.highlight :is(.gp, .go) { color: var(--code-comment); }
+
+/* Diffs */
+.highlight .gd { color: var(--code-keyword); }
+.highlight .gi { color: var(--code-string); }
+.highlight :is(.gh, .gu) { color: var(--code-name); }
+
+.highlight .gs { font-weight: bold; }
+.highlight .ge { font-style: italic; }
