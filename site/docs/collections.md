@@ -2,7 +2,6 @@
 title: Posts and collections
 description: Add a blog or any other collection of pages to a Lanyon site, and choose its URLs.
 layout: docs
-uri: /docs/collections/
 ---
 A collection is a group of pages that you can list together, such as the posts of a blog. You define each one in `_config.yml`. None are built in, not even posts.
 
@@ -42,13 +41,13 @@ It is written to `/posts/news/hello_world/`. The date comes from the filename, o
 ```
 {% endraw %}
 
-A page that lists the posts, such as `posts.html`, belongs outside the `posts` folder. Everything in the folder is a post.
+Every file with front matter in the `posts` folder is a post. So a page that lists them belongs outside the folder.
 
 ## Choose the addresses
 
-Without a `uri`, a page keeps the path of its source file. The post above would be `/posts/2026-12-29-hello.html`.
+Without a `uri`, a post's address comes from [the path of its source file](pages.md#pretty-links). The post above would be at `/posts/2026-12-29-hello/`.
 
-The `uri` pattern is a Liquid template. It can use anything in the post's front matter, `site`, `data`, and any [function]({{ "/docs/functions/" | relative_url }}).
+The `uri` pattern is a Liquid template. It can use anything in the post's front matter, `site`, `data`, and any [function](functions.md).
 
 - If a key is empty, its folder is left out. Without a category, the post above is `/posts/hello_world/`.
 - A pattern that ends in `/` is written as `index.html` in that folder, which works on every web server. Without the `/`, it is written as a `.html` file.
@@ -65,7 +64,7 @@ collections:
     layout: post
 ```
 
-A page's own front matter wins, even if it is empty: `layout:` in a post turns the default off.
+A page's own front matter wins, even if it is empty: `layout: null` in a post turns the default off.
 
 ## Use another folder
 
@@ -78,11 +77,11 @@ collections:
     layout: docs
 ```
 
-Files and folders in it that start with `_` or `.`, such as `.obsidian`, are skipped. Every other text file becomes a page of the collection, and images keep the path they have in the source.
+Files and folders in it that start with `_` or `.`, such as `.obsidian`, are skipped. As everywhere, the files with front matter are the pages. Images and other files keep the path they have in the source. If your notes don't have front matter, [change the Markdown plugin's setting](pages.md#markdown).
 
 ## Subfolders
 
-You can sort posts into subfolders. Without a `uri`, the subfolder is part of the address: `posts/tech/hello.md` is `/posts/tech/hello.html`. With a `uri`, only the pattern counts, so you can move files around without changing their addresses.
+You can sort posts into subfolders. Without a `uri`, the subfolder is part of the address: `posts/tech/hello.md` is at `/posts/tech/hello/`. With a `uri`, only the pattern counts, so you can move files around without changing their addresses.
 
 A subfolder never sets the category. That only comes from front matter.
 

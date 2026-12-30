@@ -3,12 +3,14 @@
 - name: wikilinks
   text: Turns <code>[[Page title]]</code> into a link to that page.
 - name: wiki
-  text: Markdown and wikilinks together, in one line of config.
+  text: A theme for a Markdown wiki, with all of these except cheekylinks.
 - name: code-highlighter
   text: Colours code blocks at build time, with no JavaScript.
 - name: table-of-contents
   text: Lists a page's headings wherever you put it.
 - name: heading-ids
   text: Gives every heading an id, so you can link to it.
+- name: sitemap
+  text: Writes a <code>sitemap.xml</code> for search engines and an <code>llms.txt</code> for AI tools.
 - name: cheekylinks
   text: Opens links to other sites in a new tab.

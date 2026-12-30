@@ -2,7 +2,6 @@
 title: Functions
 description: The functions built into Lanyon for use in templates, for text, links, dates and lists.
 layout: docs
-uri: /docs/functions/
 ---
 Pass a value into a function with `|`, and any arguments after a colon:
 
@@ -13,7 +12,7 @@ Pass a value into a function with `|`, and any arguments after a colon:
 ```
 {% endraw %}
 
-These come with Lanyon, along with all of [Liquid's own](https://shopify.github.io/liquid/), such as `upcase`, `replace` and `sort`. [Plugins]({{ "/docs/writing-plugins/" | relative_url }}) can add more.
+These come with Lanyon, along with all of [Liquid's own](https://shopify.github.io/liquid/), such as `upcase`, `replace` and `sort`. [Plugins](writing-plugins.md) can add more.
 
 ## Text case
 
@@ -32,10 +31,10 @@ The examples start from `Phrases LikE This`. Words are split on spaces and punct
 
 With `url: https://example.com` and `baseurl: /blog` in `_config.yml`:
 
-| Function | `/about.html` becomes |
+| Function | `/about/` becomes |
 | --- | --- |
-| `relative_url` | `/blog/about.html` |
-| `absolute_url` | `https://example.com/blog/about.html` |
+| `relative_url` | `/blog/about/` |
+| `absolute_url` | `https://example.com/blog/about/` |
 
 ## Dates
 

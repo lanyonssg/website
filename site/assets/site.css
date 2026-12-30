@@ -102,6 +102,7 @@ figure pre { margin-top: 0.35rem; }
 .docs-menu li a { display: block; padding: 0.25rem 0; text-decoration: none; }
 .docs-menu [aria-current] { color: var(--text); font-weight: 600; }
 .on-this-page { display: none; }
+.note { padding: 0.75rem 1rem; border: 1px solid var(--link); border-radius: 6px; }
 .edit { margin-top: 3rem; font-size: 0.875rem; }
 
 @media (min-width: 52.01rem) {

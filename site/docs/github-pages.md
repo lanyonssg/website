@@ -2,7 +2,6 @@
 title: Publish to GitHub Pages
 description: Build a Lanyon site with GitHub Actions and publish it to GitHub Pages.
 layout: docs
-uri: /docs/github-pages/
 ---
 GitHub's built-in Pages builder only runs Jekyll. To use Lanyon, let GitHub Actions build the site and publish the result. This website is published that way.
 
@@ -60,13 +59,13 @@ url: https://you.github.io
 baseurl: /my-site
 ```
 
-Then pass links that start with `/` through `relative_url`, in pages and in layouts:
+Relative links, such as `[About](about.md)`, [work without any changes](pages.md#links-between-pages). Pass links that start with `/` through `relative_url`, in pages and in layouts:
 
 {% raw %}
 ```liquid
-[About]({{ "/about.html" | relative_url }})
+[About]({{ "/about/" | relative_url }})
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 ```
 {% endraw %}
 
-Lanyon doesn't change links by itself, so a theme or plugin has to do the same. The links in bland-theme and wikilinks don't use `baseurl` yet. They work at the top of a domain, but not in a subfolder. This website [replaces the theme's header and head](https://github.com/lanyonssg/website/tree/main/site/_includes) with its own for that reason.
+Lanyon doesn't change links that start with `/` by itself, so a theme or plugin has to do the same. The links in bland-theme and wikilinks don't use `baseurl` yet. They work at the top of a domain, but not in a subfolder. This website [replaces the theme's header and head](https://github.com/lanyonssg/website/tree/main/site/_includes) with its own for that reason.

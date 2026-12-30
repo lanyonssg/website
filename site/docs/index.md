@@ -2,7 +2,6 @@
 title: Getting started
 description: Build your first Lanyon site with Docker or the lanyon binary.
 layout: docs
-uri: /docs/
 ---
 You need [Docker](https://docs.docker.com/get-started/get-docker/) for this page, or you can [use the binary](#without-docker).
 
@@ -16,9 +15,11 @@ plugins:
   - https://github.com/lanyonssg/markdown-mistune.git
 ```
 
-`site/index.md` is your first page:
+`site/index.md` is your first page. The two lines at the top are its front matter. A page needs it to be rendered, but it can be empty:
 
 ```markdown
+---
+---
 Hello from Lanyon.
 ```
 
@@ -61,6 +62,6 @@ chmod +x lanyon
 
 ## Next steps
 
-- [Add pages and layouts]({{ "/docs/pages/" | relative_url }})
-- [Add a blog]({{ "/docs/collections/" | relative_url }})
-- [Publish to GitHub Pages]({{ "/docs/github-pages/" | relative_url }})
+- [Add pages and layouts](pages.md)
+- [Add a blog](collections.md)
+- [Publish to GitHub Pages](github-pages.md)

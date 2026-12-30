@@ -21,7 +21,8 @@ save a file.
 | `site/_data/plugins.yaml` | The plugins listed on the site |
 | `site/_layouts/`, `site/_includes/`, `site/assets/` | What the site adds to, or replaces in, [bland-theme](https://github.com/lanyonssg/bland-theme) |
 
-The site is in a subfolder of its domain, so write links to other pages as
+The site is in a subfolder of its domain. Link between docs pages with the file's
+name, as in `[Themes](themes.md)`. In layouts, includes and the home page, use
 `{{ "/docs/themes/" | relative_url }}`.
 
 ## Publishing

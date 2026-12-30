@@ -2,7 +2,6 @@
 title: Command line
 description: The options of the lanyon command, for one-off builds, watching for changes and serving a site.
 layout: docs
-uri: /docs/command-line/
 ---
 ```bash
 lanyon -i site -o build
@@ -32,6 +31,6 @@ docker run --rm -p 8000:8000 -v "$PWD/site:/site/src:ro" ghcr.io/lanyonssg/lanyo
 
 ## Incremental builds
 
-With `-I` or `-w`, changing the text of a page rebuilds only that page. Changing a layout, include, plugin, data file, `_config.yml` or any page's front matter rebuilds everything, and so does a new version of Lanyon.
+With `-I` or `-w`, changing the text of a page rebuilds only that page. Changing a layout, include, plugin, data file, `_config.yml` or any page's front matter rebuilds everything. So does adding or removing a file, or a new version of Lanyon.
 
 If a page prints another page's `content`, it can be out of date until the next full build.

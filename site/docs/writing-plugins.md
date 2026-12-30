@@ -2,7 +2,6 @@
 title: Writing a plugin
 description: Write a Lanyon plugin in Python to add filters, file types and front matter keys, or to change finished pages.
 layout: docs
-uri: /docs/writing-plugins/
 ---
 A plugin is a Python file with one or more of the functions on this page. Put it in your site's `_plugins/` folder, and Lanyon runs it on the next build.
 
@@ -17,7 +16,7 @@ def shout(text):
     return str(text).upper() + "!"
 ```
 
-{% raw %}`{{ "hello" | shout }}`{% endraw %} is now `HELLO!`. A filter with the name of a [built-in function]({{ "/docs/functions/" | relative_url }}) replaces it.
+{% raw %}`{{ "hello" | shout }}`{% endraw %} is now `HELLO!`. A filter with the name of a [built-in function](functions.md) replaces it.
 
 ## Handle a file type
 
@@ -31,7 +30,7 @@ def to_html(content, page, site):
     return my_markdown_engine(content)
 ```
 
-With `output`, the function is a converter: `about.md` is written as `about.html`. Each file type has one converter.
+With `output`, the function is a converter: `about.md` is written as HTML. Each file type has one converter. It runs for files that have front matter. To convert the others too, add `needs_front_matter=False`.
 
 Without `output`, it is an extension, which changes the text and keeps the type:
 
@@ -47,6 +46,17 @@ A type can have any number of extensions. A Markdown file goes through these ste
 3. The converter for `.md`
 4. Extensions for `.html`
 5. Its layout
+
+## Change which files get pretty links
+
+`lanyon.prettify_extensions` has the file types whose pages get [an address without an extension](pages.md#pretty-links). A plugin can change it:
+
+```python
+def register(lanyon):
+    lanyon.prettify_extensions.add(".rst")
+```
+
+This does nothing if the site has turned those addresses off.
 
 ## Handle a front matter key
 
@@ -64,7 +74,7 @@ The function runs for every page that has the key, before any page is rendered.
 
 ## All the hooks
 
-Every function is optional.
+Every function is optional. `before_render` and `after_render` don't run for files that are copied as they are.
 
 | Function | When it runs | What it can return |
 | --- | --- | --- |

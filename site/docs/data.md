@@ -2,7 +2,6 @@
 title: Data files
 description: Keep lists and other data in YAML files, and use them in any Lanyon template.
 layout: docs
-uri: /docs/data/
 ---
 Some content isn't a page, such as the links in a menu. Put it in a YAML file in `_data/`, and use it anywhere as `data.<filename>`.
 
@@ -12,7 +11,7 @@ With this in `_data/menu.yaml`:
 - title: Home
   url: /
 - title: About
-  url: /about.html
+  url: /about/
 ```
 
 any page, layout or include can loop over it:
