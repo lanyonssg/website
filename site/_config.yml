@@ -4,7 +4,7 @@ url: https://lanyonssg.github.io
 baseurl: /website
 
 # The version the docs describe. Keep it the same as in the Pages workflow.
-lanyon_version: 0.0.4
+lanyon_version: 0.0.5
 
 theme: https://github.com/lanyonssg/bland-theme.git
 plugins:

@@ -18,7 +18,7 @@ collections:
 ```
 {% endraw %}
 
-Then write a post, as `_posts/2026-12-29-hello.md`:
+Then write a post, as `posts/2026-12-29-hello.md`:
 
 ```markdown
 ---
@@ -28,7 +28,7 @@ category: news
 My first post.
 ```
 
-It is written to `/posts/news/hello_world/`. Without the `posts` entry in `_config.yml`, the `_posts` folder would be left out of the site. The date comes from the filename, or from `date` in front matter.
+It is written to `/posts/news/hello_world/`. The date comes from the filename, or from `date` in front matter.
 
 ## List the posts
 
@@ -42,9 +42,13 @@ It is written to `/posts/news/hello_world/`. Without the `posts` entry in `_conf
 ```
 {% endraw %}
 
+A page that lists the posts, such as `posts.html`, belongs outside the `posts` folder. Everything in the folder is a post.
+
 ## Choose the addresses
 
-Without a `uri`, the post above is written to `/posts/hello.html`. The `uri` pattern is a Liquid template. It can use anything in the post's front matter, `site`, `data`, and any [function]({{ "/docs/functions/" | relative_url }}).
+Without a `uri`, a page keeps the path of its source file. The post above would be `/posts/2026-12-29-hello.html`.
+
+The `uri` pattern is a Liquid template. It can use anything in the post's front matter, `site`, `data`, and any [function]({{ "/docs/functions/" | relative_url }}).
 
 - If a key is empty, its folder is left out. Without a category, the post above is `/posts/hello_world/`.
 - A pattern that ends in `/` is written as `index.html` in that folder, which works on every web server. Without the `/`, it is written as a `.html` file.
@@ -65,7 +69,7 @@ A page's own front matter wins, even if it is empty: `layout:` in a post turns t
 
 ## Use another folder
 
-`directory` can be any folder in your site, at any depth. You can use it to publish notes that you write in another tool, such as Obsidian:
+A collection reads the folder with its own name, unless you set `directory`. It can be any folder in your site, at any depth. You can use it to publish notes that you write in another tool, such as Obsidian:
 
 ```yaml
 collections:
@@ -74,15 +78,17 @@ collections:
     layout: docs
 ```
 
-Files and folders in it that start with `_` or `.`, such as `.obsidian`, are skipped. Every other text file becomes a page of the collection, and images are copied to `/documentation/`.
+Files and folders in it that start with `_` or `.`, such as `.obsidian`, are skipped. Every other text file becomes a page of the collection, and images keep the path they have in the source.
 
 ## Subfolders
 
-You can sort posts into subfolders for your own use. They don't change the address or the category: `_posts/tech/hello.md` is the same post as `_posts/hello.md`.
+You can sort posts into subfolders. Without a `uri`, the subfolder is part of the address: `posts/tech/hello.md` is `/posts/tech/hello.html`. With a `uri`, only the pattern counts, so you can move files around without changing their addresses.
+
+A subfolder never sets the category. That only comes from front matter.
 
 ## Your own collections
 
-Any name works. This makes `site.recipes` from the files in `_recipes/`:
+Any name works. This makes `site.recipes` from the files in `recipes/`:
 
 {% raw %}
 ```yaml
