@@ -34,7 +34,7 @@ Lanyon adds some keys of its own. For `docs/about.html` they are:
 | `collection` | `pages` |
 | `content` | The source after the front matter, before rendering |
 
-Your front matter replaces any of them except `content`. For example, `uri: /about/` writes the page to `about/index.html`, whatever the file is called.
+Your front matter, and the defaults of a [collection]({{ "/docs/collections/" | relative_url }}), replace any of them except `content`. For example, `uri: /about/` writes the page to `about/index.html`, whatever the file is called.
 
 ## Markdown
 
