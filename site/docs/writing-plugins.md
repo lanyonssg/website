@@ -81,7 +81,7 @@ If a plugin raises an error, Lanyon prints a warning and carries on without it.
 
 ## Use other libraries
 
-A plugin can import `python-liquid`, `PyYAML` and much of Python's standard library. The binary and the Docker image leave out some standard modules that Lanyon doesn't use itself, such as `sqlite3`, and the two don't leave out exactly the same ones. So test your plugin with the one you build with.
+A plugin can import `python-liquid`, `PyYAML` and Python's standard library, except `tkinter`, `turtle`, `idlelib` and `ensurepip`. On some Linux systems, the binary also can't import the modules for controlling a terminal, such as `curses` and `readline`.
 
 For any other library, put a copy of the library in a subfolder and import it relatively, as in `from .vendor import engine`. This works for pure Python libraries that use relative imports themselves.
 
@@ -93,5 +93,5 @@ If it needs other plugins, list them in a `_config.yml` in the repository, just 
 
 ```yaml
 plugins:
-  - https://github.com/lanyonssg/markdown-mistune.git
+  - https://github.com/lanyonssg/heading-ids.git
 ```

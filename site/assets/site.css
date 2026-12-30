@@ -101,12 +101,23 @@ figure pre { margin-top: 0.35rem; }
 .docs-menu ul { margin: 0; padding: 0; list-style: none; }
 .docs-menu li a { display: block; padding: 0.25rem 0; text-decoration: none; }
 .docs-menu [aria-current] { color: var(--text); font-weight: 600; }
+.on-this-page { display: none; }
 .edit { margin-top: 3rem; font-size: 0.875rem; }
 
 @media (min-width: 52.01rem) {
   .docs { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 3rem; }
   .docs-menu summary { display: none; }
   .docs-menu nav { position: sticky; top: 1rem; }
+}
+
+@media (min-width: 68rem) {
+  .docs { grid-template-columns: 12.5rem minmax(0, 1fr) 11rem; }
+  .on-this-page { display: block; font-size: 0.875rem; }
+  .on-this-page nav { position: sticky; top: 1.5rem; display: block; }
+  .on-this-page nav::before { content: "On this page"; color: var(--muted); }
+  .on-this-page ul { margin: 0; padding: 0; list-style: none; }
+  .on-this-page ul ul { padding-left: 0.75rem; }
+  .on-this-page a { display: block; padding: 0.2rem 0; text-decoration: none; }
 }
 
 /* Highlighted code, from code-highlighter's highlight.css */
