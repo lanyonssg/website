@@ -6,7 +6,7 @@ uri: /docs/pages/
 ---
 Every file in your site's folder is written to the same path in the output. Text files go through [Liquid](https://shopify.github.io/liquid/) first, whatever their type. Images and other binary files are copied as they are.
 
-Files and folders that start with `_` or `.` are left out of the output.
+Files and folders that start with `_` or `.` are left out of the output. To leave out others, [list them in `_config.yml`]({{ "/docs/configuration/#exclude-files" | relative_url }}).
 
 ## Front matter
 

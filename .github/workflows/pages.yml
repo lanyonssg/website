@@ -23,7 +23,7 @@ jobs:
           docker run --rm \
             -v "$PWD/site:/site/src:ro" \
             -v "$PWD/build:/site/build" \
-            ghcr.io/lanyonssg/lanyon:0.0.4
+            ghcr.io/lanyonssg/lanyon:0.0.5
 
       - uses: actions/upload-pages-artifact@v5
         with:
