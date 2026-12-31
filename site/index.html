@@ -1,7 +1,6 @@
 ---
 title: Lanyon
 layout: default
-uri: /
 ---
 <section class="hero">
 <h1>A static site generator you extend in Python</h1>
@@ -18,7 +17,9 @@ uri: /
 plugins:
   - https://github.com/lanyonssg/markdown-mistune.git</code></pre></figure>
 <figure><figcaption>site/index.md</figcaption>
-<pre><code class="language-markdown">Hello from **Lanyon**.</code></pre></figure>
+<pre><code class="language-markdown">---
+---
+Hello from **Lanyon**.</code></pre></figure>
 </div>
 <p>Build it into <code>build/</code> with Docker, with nothing else to install:</p>
 <pre><code class="language-bash">docker run --rm -v "$PWD/site:/site/src:ro" -v "$PWD/build:/site/build" ghcr.io/lanyonssg/lanyon</code></pre>

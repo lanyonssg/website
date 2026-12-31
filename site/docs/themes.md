@@ -2,7 +2,6 @@
 title: Themes
 description: Use a Lanyon theme from a git repository, change parts of it, or make your own.
 layout: docs
-uri: /docs/themes/
 ---
 A theme is a git repository with layouts, includes and assets. A site uses one theme, set by its URL in `_config.yml`:
 
@@ -25,7 +24,7 @@ Copy bland-theme into a new git repository and change it. Lanyon uses these part
 | Path | What it does |
 | --- | --- |
 | `_layouts/`, `_includes/` | Available to the site's pages |
-| `assets/` | Written to `assets/` in the site |
+| `assets/` | Written to `assets/` in the site. A stylesheet needs front matter to use Liquid |
 | `plugins` in `_config.yml` | Plugins that the theme needs. Sites that use the theme get them too |
 
 So that your theme also works for a site in a subfolder, pass its links through `relative_url`:

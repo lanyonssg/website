@@ -2,7 +2,6 @@
 title: Using plugins
 description: Add plugins to a Lanyon site by the URL of their git repository.
 layout: docs
-uri: /docs/plugins/
 ---
 Add a plugin by listing its git repository in `_config.yml`:
 
