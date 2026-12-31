@@ -68,4 +68,4 @@ Relative links, such as `[About](about.md)`, [work without any changes](pages.md
 ```
 {% endraw %}
 
-Lanyon doesn't change links that start with `/` by itself, so a theme or plugin has to do the same. The links in bland-theme and wikilinks don't use `baseurl` yet. They work at the top of a domain, but not in a subfolder. This website [replaces the theme's header and head](https://github.com/lanyonssg/website/tree/main/site/_includes) with its own for that reason.
+Lanyon doesn't change links that start with `/` by itself, so a theme or plugin has to do the same. The links in bland-theme don't use `baseurl` yet. They work at the top of a domain, but not in a subfolder. This website [replaces the theme's header and head](https://github.com/lanyonssg/website/tree/main/site/_includes) with its own for that reason.
